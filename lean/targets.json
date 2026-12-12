@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-141934-77ED-BuyukcolakKuenzelWellVECoveredGirthEightConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There is no finite, simple, undirected, connected well-ve-covered graph $G$ with minimum degree $\\delta(G)\\ge 2$ and girth $g(G)=8$.",
+          "title": "Büyükçolak and Kuenzel’s Girth-Eight Conjecture for Well-ve-Covered Graphs",
+          "value": "Together with the paper’s general girth bound and equality theorem, the conjecture would make the nine-cycle the unique connected well-ve-covered graph of minimum degree at least two and girth greater than seven."
+        },
+        "zh": {
+          "statement": "不存在最小度 $\\delta(G)\\ge 2$ 且围长 $g(G)=8$ 的有限简单无向连通良顶点–边覆盖图 $G$。",
+          "title": "Büyükçolak 与 Kuenzel 关于围长为八的良顶点–边覆盖图的猜想",
+          "value": "结合原论文的围长上界和等号情形，若猜想成立，九环将是最小度至少为二且围长大于七的唯一连通良顶点–边覆盖图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yasemin Büyükçolak",
+          "Kirsti Kuenzel"
+        ],
+        "locator": "Section Five, Conjecture Five dot Five, printed page nineteen",
+        "path": "README.md",
+        "prior_credit": "Büyükçolak and Kuenzel proved the general girth bound of nine and characterized the nine-cycle as its unique equality case. They stated the exclusion of girth eight as a conjecture.",
+        "revision": "f07d7c0a517092a95f13a24d84bd1c915b1daffd",
+        "sha256": "82d47a5cb68a2fd8d4d86283235a2799ddc4dcc6df5d4db76cf4fc23ed6eb1d9"
+      },
+      "state": "preparing",
+      "target_digest": "c2b2348fd22b785be3d5dbe6c40325af77a3faf4ead156a7c5940ac5bc86d884"
+    }
+  }
 }
