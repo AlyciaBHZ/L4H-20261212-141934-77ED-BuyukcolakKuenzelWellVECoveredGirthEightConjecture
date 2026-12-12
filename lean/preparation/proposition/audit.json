@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The eight-cycle requirement excludes the empty graph and forests. Arbitrarily labeled finite graphs are covered by relabeling onto a finite ordinal.",
+      "clause": "graph-domain-and-conjecture",
+      "conclusion": "The target negates the conjunction for each graph. This is the nonexistence assertion of Conjecture Five dot Five, and one graph satisfying the entire conjunction would refute it.",
+      "definitions": "SimpleGraph supplies symmetric, irreflexive adjacency. Connected supplies connectivity, and the local definitions specify well-ve-coveredness, the degree bound and the exact cycle length.",
+      "dependencies": "The target uses Mathlib graph, finite set and walk predicates. It leaves the conjecture as the proposition to be proved or refuted.",
+      "hypotheses": "The excluded graph must be connected and well-ve-covered, have at least two neighbors at every vertex, contain an eight-cycle and contain no shorter cycle.",
+      "nonvacuity": "The ordinary eight-cycle satisfies finiteness, simplicity, connectedness, the degree condition and the exact girth condition. The well-ve-covered condition is a further substantive requirement.",
+      "quantifiers": "The outer binders range over every natural vertex count and every simple graph on that many vertices. Every finite simple undirected graph is represented up to relabeling.",
+      "scope_and_credit": "Büyükçolak and Kuenzel propose this full nonexistence claim in their concluding remarks on printed page nineteen. The formal target covers their entire graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either endpoint can itself be a witness. Nonadjacent pairs impose no condition, and a graph with no edges makes the edge domination predicate vacuously true.",
+      "clause": "closed-neighborhood-and-edge-domination",
+      "conclusion": "The witness satisfies membership in at least one endpoint's closed neighborhood, which is equivalent to a nonempty intersection of the candidate set with their union.",
+      "definitions": "A vertex lies in an endpoint's closed neighborhood exactly when it equals the endpoint or is adjacent to it. The disjunction joins the closed neighborhoods of both endpoints.",
+      "dependencies": "The definition uses Mathlib simple graph adjacency and finite set membership. It expresses the edge condition directly through endpoints.",
+      "hypotheses": "The antecedent requires adjacency of the pair. The existential witness must come from the candidate finite vertex set.",
+      "nonvacuity": "In a graph with an edge, the empty set fails the condition and the entire vertex set satisfies it by selecting an endpoint for each edge.",
+      "quantifiers": "For a fixed finite set, every adjacent pair of vertices must have some witness in that set. The witness can vary from edge to edge.",
+      "scope_and_credit": "This implements the definition in the paper's preliminaries on printed page four, as used in Conjecture Five dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal subset satisfies the required equality. Every subset of an independent set inherits independence, so testing all dominating subsets preserves the original definition.",
+      "clause": "independence-and-inclusion-minimality",
+      "conclusion": "Every vertex–edge dominating subset equals the candidate set, which excludes precisely the proper subsets that still dominate every edge.",
+      "definitions": "IsIndepSet is applied to the candidate finite set coerced to a set. The dominating subset condition expresses inclusion-minimality.",
+      "dependencies": "Mathlib provides IsIndepSet and finite set inclusion. The subset test reuses the local edge domination predicate for the same graph.",
+      "hypotheses": "A set must itself be independent and vertex–edge dominating. The implication for each candidate subset assumes inclusion and edge domination.",
+      "nonvacuity": "A finite graph has a maximal independent vertex set, which dominates all vertices and therefore every edge. An inclusion-minimal dominating subset of it retains independence.",
+      "quantifiers": "Independence ranges over pairs of distinct vertices in the candidate set. Minimality ranges over every finite subset of that set, including itself.",
+      "scope_and_credit": "The paper's preliminaries on printed page four use inclusion-minimal edge domination and then require independence for its well-ve-covered class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sets may be compared, in which case the cardinality equality is reflexive. A graph having exactly one qualifying set meets the pairwise condition.",
+      "clause": "uniform-cardinality",
+      "conclusion": "Equality for every qualifying pair gives one common cardinality across the class of minimal independent vertex–edge dominating sets.",
+      "definitions": "Both sets use the local conjunction of independence, edge domination and inclusion-minimality. Finset.card is their finite cardinality.",
+      "dependencies": "The comparison uses the locally defined minimal independent domination predicate and Mathlib cardinalities of finite vertex sets.",
+      "hypotheses": "The equality is required only for a pair whose two members are both inclusion-minimal independent vertex–edge dominating sets.",
+      "nonvacuity": "Finite maximal independent sets dominate all edges. Taking an inclusion-minimal edge-dominating subset guarantees at least one qualifying independent set.",
+      "quantifiers": "The predicate quantifies universally over two finite vertex sets and compares their sizes whenever both satisfy the same minimal independent domination condition.",
+      "scope_and_credit": "The authors' definition on printed page four restricts well-ve-coveredness to independent sets. The separate well-ve-dominated class compares all minimal edge-dominating sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices and leaves fail this test. In the empty graph this local universal predicate is vacuous, and the required eight-cycle independently rules out that case.",
+      "clause": "minimum-degree-at-least-two",
+      "conclusion": "This predicate contributes exactly the minimum-degree-at-least-two conjunct to the excluded graph, including equality at two.",
+      "definitions": "Neighbor counts are finite because the vertex type is finite. The existence of two distinct neighbors at every vertex expresses the lower bound on the minimum count.",
+      "dependencies": "The characterization uses only adjacency on the finite vertex type and inequality between vertices.",
+      "hypotheses": "Both witnesses must be adjacent to the given vertex and distinct from one another. The original statement sets the lower bound at two.",
+      "nonvacuity": "An ordinary cycle of length eight has exactly two neighbors at each vertex and meets the specified lower bound.",
+      "quantifiers": "For every vertex, the target requires the existence of two distinct neighboring vertices. The two witnesses can depend on the vertex.",
+      "scope_and_credit": "This is the degree hypothesis of Büyükçolak and Kuenzel's Conjecture Five dot Five, with their minimum-degree notation explained in the preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A forest has no witness of length eight. A graph with an eight-cycle and a shorter cycle fails the shorter-length exclusion, and a graph with shortest cycle length nine fails the existence test.",
+      "clause": "exact-girth-eight",
+      "conclusion": "The existential cycle and universal shorter-length exclusion together place the shortest cycle length at exactly eight.",
+      "definitions": "Mathlib's IsCycle on a closed walk gives a graph cycle, and the walk length counts its edges. The same length predicate is used for existence and exclusion.",
+      "dependencies": "The formalization uses Mathlib closed walks, IsCycle, natural walk lengths and comparison with eight.",
+      "hypotheses": "The girth conjunct requires an eight-cycle and excludes every shorter cycle. The other graph conditions appear in the same outer conjunction.",
+      "nonvacuity": "The ordinary eight-cycle gives a graph with this exact girth, while the paper's nine-cycle equality example demonstrates why exact length matters.",
+      "quantifiers": "There exists a base vertex and a cyclic closed walk of length eight, and every natural length below eight is excluded for such cycles.",
+      "scope_and_credit": "Printed page four defines girth by the shortest cycle, and Conjecture Five dot Five on printed page nineteen asks about exact girth eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4229b7f366dde030bdfbc3563c05e56d88b1307833aebce992bc7a50c9912c82",
+  "repository": "lean4human/L4H-20261212-141934-77ED-BuyukcolakKuenzelWellVECoveredGirthEightConjecture",
+  "reviewer_operation": "site-review-wF8GGb30_zTJe1vB4Snju-HK89WklgKeeizEOySYQPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed-page-nineteen conjecture is captured in full by the finite graph quantifiers and the negated conjunction. The frozen definitions retain the closed-neighborhood test for every edge, independence and inclusion-minimality, and pairwise equality of cardinalities. Two distinct neighbors at each vertex give the required degree bound, and the eight-cycle and shorter-cycle clauses give exact girth. The original paper attributes the conjecture to Büyükçolak and Kuenzel and states it as an open question.",
+  "source_digest": "82d47a5cb68a2fd8d4d86283235a2799ddc4dcc6df5d4db76cf4fc23ed6eb1d9",
+  "target_id": "proposition"
+}

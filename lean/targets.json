@@ -24,6 +24,30 @@
           "value": "结合原论文的围长上界和等号情形，若猜想成立，九环将是最小度至少为二且围长大于七的唯一连通良顶点–边覆盖图。"
         }
       },
+      "review": {
+        "boundary_cases": "An eight cycle requires at least eight vertices and excludes forests and empty graphs. Vertices with fewer than two neighbors fail the degree condition. Any cycle shorter than eight excludes exact girth eight.",
+        "correspondence": {
+          "conclusion": "The outer proposition universally denies the conjunction of the graph conditions, so the complete existential counterexample described by the paper is ruled out if the conjecture is true.",
+          "correspondence": "Relabel each finite vertex set using a finite ordinal. Adjacency realizes edge membership, the edge domination witness realizes the nonempty intersection, finite subsets realize inclusion minimality, and the walk cycle predicate realizes the exact girth condition.",
+          "definitions": "A set dominates edges through the union of their endpoint closed neighborhoods. Well ve coveredness equates the cardinalities of all inclusion minimal independent sets with that domination property. Girth is the shortest cycle length and is infinite for forests.",
+          "hypotheses": "Every possible counterexample is connected, well ve covered, has at least two distinct neighbors at each vertex, and contains an eight cycle with no shorter cycle.",
+          "reviewer": "site-review-wF8GGb30_zTJe1vB4Snju-HK89WklgKeeizEOySYQPA",
+          "scope": "The formalization treats the full conjecture on printed page nineteen. The same paper's Conjecture Five dot Six on printed page twenty addresses girth seven with minimum degree at least three. The Trureturing result applies to a configuration with an additional path hypothesis.",
+          "source_statement": "Conjecture Five dot Five in Büyükçolak and Kuenzel's Girth Bounds for Well ve Covered Graphs, printed page nineteen of the first arXiv version, excludes connected well-ve-covered graphs with minimum degree at least two and girth exactly eight. The preliminaries fix the finite simple undirected universe."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, connectivity, independent sets, finite sets, closed walks and cycles. The cited paper bounds and the conditional Trureturing result provide context without entering the target proposition.",
+        "domains": "Vertex counts are natural numbers and each graph is a finite simple undirected graph with vertices in the finite ordinal of that size. Candidate dominating sets are finite subsets of the same vertex type.",
+        "evidence": {
+          "audit_sha256": "8ff283da5d713aba85f09003f84badbfddf8b6b65c5ff27fbd7d4a2aac700b55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4229b7f366dde030bdfbc3563c05e56d88b1307833aebce992bc7a50c9912c82"
+        },
+        "nonvacuity": "The ordinary eight cycle witnesses compatibility of the structural, degree and girth requirements. An inclusion minimal edge dominating subset of a maximal independent set gives a qualifying set for the cardinality comparison in any finite graph.",
+        "preparer": "site-publication-f07d7c0a517092a95f13a24d84bd1c915b1daffd",
+        "reviewer": "site-review-wF8GGb30_zTJe1vB4Snju-HK89WklgKeeizEOySYQPA",
+        "source_sha256": "82d47a5cb68a2fd8d4d86283235a2799ddc4dcc6df5d4db76cf4fc23ed6eb1d9",
+        "target_digest": "c2b2348fd22b785be3d5dbe6c40325af77a3faf4ead156a7c5940ac5bc86d884"
+      },
       "source": {
         "authors": [
           "Yasemin Büyükçolak",
@@ -35,7 +59,7 @@
         "revision": "f07d7c0a517092a95f13a24d84bd1c915b1daffd",
         "sha256": "82d47a5cb68a2fd8d4d86283235a2799ddc4dcc6df5d4db76cf4fc23ed6eb1d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2b2348fd22b785be3d5dbe6c40325af77a3faf4ead156a7c5940ac5bc86d884"
     }
   }
